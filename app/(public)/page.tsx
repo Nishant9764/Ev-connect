@@ -88,7 +88,7 @@ export default function Home() {
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-surface to-transparent" />
 
         <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-32 lg:pt-20">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_1.18fr] lg:gap-12">
+          <div className="grid items-center gap-10 lg:grid-cols-[0.88fr_1.32fr] lg:gap-10">
             {/* Hero Left Copy */}
             <div className="space-y-6">
               <div className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-electric/30 bg-electric/10 px-3.5 py-1.5 text-xs font-bold tracking-wide text-electric backdrop-blur-md">

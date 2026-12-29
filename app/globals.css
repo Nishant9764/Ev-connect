@@ -174,6 +174,61 @@
   }
 }
 
+@keyframes ev-spin-slow {
+  from {
+    transform: rotateX(76deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(76deg) rotateZ(360deg);
+  }
+}
+
+@keyframes ev-spin-reverse {
+  from {
+    transform: rotateX(76deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateX(76deg) rotateZ(0deg);
+  }
+}
+
+@keyframes ev-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  65% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ev-shockwave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+
+@keyframes ev-headlight-breathe {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 /* Reusable Animation Utilities */
 .animate-fade-up {
   animation: ev-fade-up 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
