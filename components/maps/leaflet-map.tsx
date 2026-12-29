@@ -12,8 +12,8 @@ export const PIN_COLOURS: Record<string, string> = {
 };
 
 const icon = (kind: string, symbol: string, selected: boolean) => L.divIcon({
-  className: "", iconSize: [34, 34], iconAnchor: [17, 17],
-  html: `<span style="display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:${PIN_COLOURS[kind]};color:#fff;font-weight:800;border:3px solid ${selected ? "#2ee68a" : "#fff"};box-shadow:0 2px 6px #0006">${symbol}</span>`,
+  className: "", iconSize: [38, 38], iconAnchor: [19, 19],
+  html: `<span style="display:grid;place-items:center;width:${selected ? 40 : 34}px;height:${selected ? 40 : 34}px;border-radius:50%;background:${PIN_COLOURS[kind]};color:#fff;font-weight:800;font-size:13px;border:3px solid ${selected ? "#2ee68a" : "#fff"};box-shadow:${selected ? "0 0 0 6px rgba(46,230,138,0.28),0 6px 18px rgba(7,19,33,0.45)" : "0 4px 12px rgba(7,19,33,0.32)"};transition:transform 0.2s">${symbol}</span>`,
 });
 
 export default function LeafletMap({ pins, center, zoom = 11, selected, line, fitKey, onSelect, onPick, onMove }: {
@@ -55,7 +55,7 @@ export default function LeafletMap({ pins, center, zoom = 11, selected, line, fi
   useEffect(() => {
     route.current?.remove();
     if (!line?.length) return;
-    route.current = L.polyline(line.map(([lng, lat]) => [lat, lng]), { color: "#175cd3", weight: 5 }).addTo(map.current!);
+    route.current = L.polyline(line.map(([lng, lat]) => [lat, lng]), { color: "#0a7d4b", weight: 5, opacity: 0.9 }).addTo(map.current!);
     map.current!.fitBounds(route.current.getBounds(), { padding: [30, 30] });
   }, [line, fitKey]);
 

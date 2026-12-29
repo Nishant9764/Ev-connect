@@ -15,5 +15,13 @@ function demoPassword() {
 export default async function Page() {
   const user = await currentUser();
   if (user) redirect(homeFor(user.role));
-  return <><h1 className="mb-5 text-2xl font-extrabold">Log in</h1><LoginForm demo={demoPassword()} /></>;
+  return (
+    <>
+      <div className="mb-6 space-y-1.5">
+        <h1 className="text-2xl font-extrabold tracking-[-0.025em] text-navy sm:text-3xl">Welcome back</h1>
+        <p className="text-sm text-muted">Sign in to manage bookings, chargers, and trips.</p>
+      </div>
+      <LoginForm demo={demoPassword()} />
+    </>
+  );
 }

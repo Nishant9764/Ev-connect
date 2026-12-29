@@ -1,5 +1,5 @@
 "use client";
-import { LocateFixed, Search } from "lucide-react";
+import { LocateFixed, Search, SlidersHorizontal } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { Map } from "./map";
 
 const BENGALURU: [number, number] = [12.9716, 77.5946];
 const SYMBOL = { available: "✓", limited: "!", occupied: "✕", offline: "–", closed: "–" };
-const select = "min-h-11 rounded-control border border-line bg-white px-2 text-sm";
+const select = "min-h-10 cursor-pointer rounded-control border border-line bg-surface/60 px-2.5 text-xs font-semibold text-ink transition hover:border-primary/40 focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/12 sm:text-sm";
 
 export function Explorer() {
   const [center, setCenter] = useState<[number, number]>(BENGALURU);
@@ -82,41 +82,66 @@ export function Explorer() {
   const set = (patch: Partial<typeof f>) => setF((old) => ({ ...old, ...patch }));
 
   return (
-    <div className="space-y-3">
-      <form onSubmit={search} className="flex gap-2">
-        <input value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search city, area, business or station" placeholder="City, area, business or station" className="min-h-11 min-w-0 flex-1 rounded-control border border-line bg-white px-3 text-sm" />
-        <Button><Search aria-hidden className="size-4" /><span className="sr-only sm:not-sr-only">Search</span></Button>
-        <Button type="button" variant="secondary" onClick={locate}><LocateFixed aria-hidden className="size-4" /><span className="sr-only sm:not-sr-only">Near me</span></Button>
-      </form>
-      <div className="flex flex-wrap items-center gap-2">
-        <select aria-label="Radius" className={select} value={radius} onChange={(e) => setRadius(Number(e.target.value))}>{[2, 5, 10, 25, 50, 200].map((r) => <option key={r} value={r}>Within {r} km</option>)}</select>
-        <select aria-label="Charger type" className={select} value={f.type} onChange={(e) => set({ type: e.target.value })}><option value="">AC or DC</option><option>AC</option><option>DC</option></select>
-        <select aria-label="Connector" className={select} value={f.connector} onChange={(e) => set({ connector: e.target.value })}><option value="">Any connector</option>{CONNECTORS.map((c) => <option key={c}>{c}</option>)}</select>
-        <select aria-label="Speed" className={select} value={f.power} onChange={(e) => set({ power: Number(e.target.value) })}><option value={0}>Any speed</option><option value={22}>22 kW+</option><option value={50}>50 kW+</option></select>
-        <select aria-label="Price" className={select} value={f.price} onChange={(e) => set({ price: Number(e.target.value) })}><option value={0}>Any price</option><option value={15}>Up to ₹15</option><option value={20}>Up to ₹20</option><option value={25}>Up to ₹25</option></select>
-        <select aria-label="Rating" className={select} value={f.rating} onChange={(e) => set({ rating: Number(e.target.value) })}><option value={0}>Any rating</option><option value={4}>4★ and up</option></select>
-        <select aria-label="Amenity" className={cn(select, "capitalize")} value={f.amenity} onChange={(e) => set({ amenity: e.target.value })}><option value="">Any amenity</option>{AMENITIES.map((a) => <option key={a} value={a}>{a}</option>)}</select>
-        <select aria-label="Sort" className={select} value={f.sort} onChange={(e) => set({ sort: e.target.value })}><option value="distance">Nearest</option><option value="price">Cheapest</option><option value="rating">Top rated</option></select>
-        <label className="flex items-center gap-1.5 text-sm"><input type="checkbox" className="accent-primary" checked={f.now} onChange={(e) => set({ now: e.target.checked })} />Free now</label>
-        <label className="flex items-center gap-1.5 text-sm"><input type="checkbox" className="accent-primary" checked={f.open24} onChange={(e) => set({ open24: e.target.checked })} />24 hours</label>
-        <Button type="button" variant="secondary" className="ml-auto lg:hidden" onClick={() => setView(view === "map" ? "list" : "map")}>Show {view === "map" ? "list" : "map"}</Button>
+    <div className="space-y-4">
+      <div className="rounded-[22px] border border-line/90 bg-white p-3.5 shadow-[0_14px_34px_-24px_rgba(7,19,33,0.18)] sm:p-4">
+        <form onSubmit={search} className="flex gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search city, area, business or station"
+              placeholder="Search city, area, business or station…"
+              className="min-h-11 w-full rounded-control border border-line bg-surface/50 pl-10 pr-3 text-sm transition focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/12"
+            />
+          </div>
+          <Button><Search aria-hidden className="size-4" /><span className="sr-only sm:not-sr-only">Search</span></Button>
+          <Button type="button" variant="secondary" onClick={locate}><LocateFixed aria-hidden className="size-4" /><span className="sr-only sm:not-sr-only">Near me</span></Button>
+        </form>
+
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line/70 pt-3">
+          <span className="hidden items-center gap-1 pr-1 text-[11px] font-bold uppercase tracking-wider text-muted sm:inline-flex">
+            <SlidersHorizontal aria-hidden className="size-3.5" /> Filters
+          </span>
+          <select aria-label="Radius" className={select} value={radius} onChange={(e) => setRadius(Number(e.target.value))}>{[2, 5, 10, 25, 50, 200].map((r) => <option key={r} value={r}>Within {r} km</option>)}</select>
+          <select aria-label="Charger type" className={select} value={f.type} onChange={(e) => set({ type: e.target.value })}><option value="">AC or DC</option><option>AC</option><option>DC</option></select>
+          <select aria-label="Connector" className={select} value={f.connector} onChange={(e) => set({ connector: e.target.value })}><option value="">Any connector</option>{CONNECTORS.map((c) => <option key={c}>{c}</option>)}</select>
+          <select aria-label="Speed" className={select} value={f.power} onChange={(e) => set({ power: Number(e.target.value) })}><option value={0}>Any speed</option><option value={22}>22 kW+</option><option value={50}>50 kW+</option></select>
+          <select aria-label="Price" className={select} value={f.price} onChange={(e) => set({ price: Number(e.target.value) })}><option value={0}>Any price</option><option value={15}>Up to ₹15</option><option value={20}>Up to ₹20</option><option value={25}>Up to ₹25</option></select>
+          <select aria-label="Rating" className={select} value={f.rating} onChange={(e) => set({ rating: Number(e.target.value) })}><option value={0}>Any rating</option><option value={4}>4★ and up</option></select>
+          <select aria-label="Amenity" className={cn(select, "capitalize")} value={f.amenity} onChange={(e) => set({ amenity: e.target.value })}><option value="">Any amenity</option>{AMENITIES.map((a) => <option key={a} value={a}>{a}</option>)}</select>
+          <select aria-label="Sort" className={select} value={f.sort} onChange={(e) => set({ sort: e.target.value })}><option value="distance">Nearest</option><option value="price">Cheapest</option><option value="rating">Top rated</option></select>
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-surface/60 px-3 text-xs font-semibold text-ink transition has-[:checked]:border-primary/40 has-[:checked]:bg-primary-soft has-[:checked]:text-primary">
+            <input type="checkbox" className="accent-primary" checked={f.now} onChange={(e) => set({ now: e.target.checked })} />Free now
+          </label>
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-surface/60 px-3 text-xs font-semibold text-ink transition has-[:checked]:border-primary/40 has-[:checked]:bg-primary-soft has-[:checked]:text-primary">
+            <input type="checkbox" className="accent-primary" checked={f.open24} onChange={(e) => set({ open24: e.target.checked })} />24 hours
+          </label>
+          <Button type="button" variant="secondary" className="ml-auto min-h-10 lg:hidden" onClick={() => setView(view === "map" ? "list" : "map")}>Show {view === "map" ? "list" : "map"}</Button>
+        </div>
       </div>
-      <p className="text-xs text-muted" aria-live="polite">
-        {stations ? `${shown.length} station(s).` : "Loading…"} ✓ available · ! limited · ✕ occupied · – offline or closed. Status is set by partners and bookings, not live charger data.
+
+      <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted" aria-live="polite">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 font-bold text-navy ring-1 ring-line">
+          {stations ? `${shown.length} station(s)` : "Loading…"}
+        </span>
+        <span>✓ available · ! limited · ✕ occupied · – offline or closed. Status is set by partners and bookings, not live charger data.</span>
       </p>
-      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
-      <div className="grid gap-3 lg:grid-cols-[1fr_380px]">
-        <div className={cn("relative h-[62vh] overflow-hidden rounded-card border border-line", view === "list" && "hidden lg:block")}>
+
+      {error && <p role="alert" className="rounded-control bg-red-50 px-4 py-2.5 text-sm font-medium text-danger ring-1 ring-inset ring-red-600/20">{error}</p>}
+
+      <div className="grid gap-4 lg:grid-cols-[1fr_390px]">
+        <div className={cn("relative h-[62vh] overflow-hidden rounded-[24px] border border-line shadow-[0_18px_44px_-26px_rgba(7,19,33,0.28)]", view === "list" && "hidden lg:block")}>
           <Map pins={pins} center={center} selected={selected} onSelect={(id) => id !== "me" && setSelected(id)} onMove={(lat, lng) => { setTerm(""); setCenter([lat, lng]); }} />
           {current && (
-            <div className="absolute inset-x-2 bottom-2 z-[1000] max-h-[80%] overflow-auto lg:left-auto lg:w-80">
-              <StationCard s={current}><Button variant="ghost" onClick={() => setSelected(undefined)}>Close</Button></StationCard>
+            <div className="absolute inset-x-3 bottom-3 z-[1000] max-h-[82%] overflow-auto lg:left-auto lg:w-[340px]">
+              <StationCard s={current}><Button variant="ghost" className="min-h-10 text-muted hover:bg-surface hover:text-navy" onClick={() => setSelected(undefined)}>Close</Button></StationCard>
             </div>
           )}
         </div>
-        <div className={cn("space-y-3 lg:h-[62vh] lg:overflow-auto", view === "map" && "hidden lg:block")}>
-          {!stations ? <><Skeleton className="h-40" /><Skeleton className="h-40" /></>
-            : shown.length ? shown.map((s) => <StationCard key={s.id} s={s}><Button variant="ghost" onClick={() => { setSelected(s.id); setCenter([s.lat, s.lng]); setView("map"); }}>Show on map</Button></StationCard>)
+        <div className={cn("space-y-3 pr-1 lg:h-[62vh] lg:overflow-auto", view === "map" && "hidden lg:block")}>
+          {!stations ? <><Skeleton className="h-44 rounded-[20px]" /><Skeleton className="h-44 rounded-[20px]" /></>
+            : shown.length ? shown.map((s) => <StationCard key={s.id} s={s}><Button variant="ghost" className="min-h-10 text-primary hover:bg-primary-soft/70" onClick={() => { setSelected(s.id); setCenter([s.lat, s.lng]); setView("map"); }}>Show on map</Button></StationCard>)
             : <EmptyState title="No stations here">Widen the radius, clear filters or search another city.</EmptyState>}
         </div>
       </div>

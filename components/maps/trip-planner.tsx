@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Route } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/field";
@@ -40,7 +41,10 @@ export function TripPlanner() {
           <Input label="Full-charge range (km)" name="rangeKm" type="number" required defaultValue={250} />
           <Input label="Battery now (%)" name="battery" type="number" required defaultValue={40} />
           <Input label="Keep at least (%)" name="reserve" type="number" required defaultValue={15} />
-          <Button disabled={busy} className="sm:col-span-2 lg:col-span-5">{busy ? "Planning…" : "Plan my trip"}</Button>
+          <Button disabled={busy} className="sm:col-span-2 lg:col-span-5">
+            <Route aria-hidden className="size-4" />
+            {busy ? "Planning…" : "Plan my trip"}
+          </Button>
         </form>
       </Card>
       {error && <Alert tone="danger">{error}</Alert>}
@@ -53,13 +57,20 @@ export function TripPlanner() {
           <p className="text-xs text-muted">A simple range estimate. It ignores traffic, terrain, speed and weather.</p>
         </>
       )}
-      <div className="h-[50vh] overflow-hidden rounded-card border border-line">
+      <div className="h-[52vh] overflow-hidden rounded-[24px] border border-line shadow-[0_18px_44px_-26px_rgba(7,19,33,0.25)]">
         <Map center={CENTER} zoom={8} line={trip?.line}
           pins={(trip?.stations ?? []).map((s) => ({ id: s.id, lat: s.lat, lng: s.lng, title: s.name, kind: s.availability, symbol: "⚡" }))} />
       </div>
       {trip && (
-        <div className="grid gap-3 md:grid-cols-2">
-          {trip.stations.map((s) => <div key={s.id}><p className="mb-1 text-sm font-bold">At km {s.atKm} · {s.offRouteKm} km off route</p><StationCard s={s} /></div>)}
+        <div className="grid gap-4 md:grid-cols-2">
+          {trip.stations.map((s) => (
+            <div key={s.id} className="space-y-2">
+              <p className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
+                At km {s.atKm} · {s.offRouteKm} km off route
+              </p>
+              <StationCard s={s} />
+            </div>
+          ))}
           {!trip.stations.length && <p className="text-sm text-muted">No listed stations within 5 km of this route.</p>}
         </div>
       )}

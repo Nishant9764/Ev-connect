@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Zap } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/card";
@@ -55,15 +56,21 @@ export function BookingForm({ chargers, vehicles, parkingFee }: { chargers: Char
       <Select label="Duration" value={v.duration} onChange={(e) => set({ duration: Number(e.target.value) })}>
         {[30, 60, 90, 120, 180, 240].map((m) => <option key={m} value={m}>{m} minutes</option>)}
       </Select>
-      <div className="self-end rounded-control bg-surface p-3 text-sm">
-        Estimate: about {kwh} kWh, <strong>{rupees(Math.round(kwh * charger.price + parkingFee))}</strong>. Paid at the location.
+      <div className="self-end rounded-xl border border-primary/20 bg-primary-soft/60 p-3 text-sm tabular-nums">
+        <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
+          <Zap aria-hidden className="size-3.5 fill-primary" /> Estimate
+        </span>
+        <p className="mt-0.5 text-navy">
+          ~{kwh} kWh · <strong className="text-base font-extrabold">{rupees(Math.round(kwh * charger.price + parkingFee))}</strong>
+        </p>
+        <p className="text-[11px] text-muted">Paid at the location</p>
       </div>
       {review && (
         <div className="sm:col-span-2"><Alert tone="info">
           Please check: {charger.name}, {new Intl.DateTimeFormat("en-IN", { timeZone: TZ, dateStyle: "medium", timeStyle: "short" }).format(istDate(v.date, v.time))}, {v.duration} minutes. The partner will confirm your request.
         </Alert></div>
       )}
-      <div className="sm:col-span-2"><Button disabled={busy || !fits}>{busy ? "Booking…" : review ? "Confirm booking" : "Review booking"}</Button></div>
+      <div className="sm:col-span-2"><Button className="w-full sm:w-auto" disabled={busy || !fits}>{busy ? "Booking…" : review ? "Confirm booking" : "Review booking"}</Button></div>
     </form>
   );
 }
