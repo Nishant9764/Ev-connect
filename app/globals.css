@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #0a7d4b;
+  --color-primary-hover: #086a3f;
+  --color-electric: #2ee68a;
+  --color-navy: #0b1f3a;
+  --color-surface: #f6f8f7;
+  --color-ink: #1d232b;
+  --color-muted: #5a6572;
+  --color-line: #dfe5e2;
+  --color-danger: #b42318;
+  --color-warning: #8a5a00;
+  --color-info: #175cd3;
+  --radius-control: 10px;
+  --radius-card: 16px;
+}
+
+body { background: var(--color-surface); color: var(--color-ink); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-info); outline-offset: 2px; }
